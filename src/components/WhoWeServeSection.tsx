@@ -1,8 +1,12 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Users, Truck, Factory } from "lucide-react";
+import retailImg from "@/assets/retail-buyers.jpg";
+import bulkImg from "@/assets/bulk-buyers.jpg";
+import millsImg from "@/assets/rice-mills.jpg";
 
 const icons = [Users, Truck, Factory];
+const images = [retailImg, bulkImg, millsImg];
 
 const WhoWeServeSection = () => {
   const { t } = useLanguage();
@@ -24,8 +28,12 @@ const WhoWeServeSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-card border rounded-lg p-6 hover:shadow-lg transition-shadow"
+                className="bg-card border rounded-lg overflow-hidden hover:shadow-lg transition-shadow"
               >
+                <div className="h-40 overflow-hidden">
+                  <img src={images[i]} alt={card.title} className="w-full h-full object-cover" />
+                </div>
+                <div className="p-6">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                   <Icon className="h-6 w-6 text-primary" />
                 </div>
@@ -38,6 +46,7 @@ const WhoWeServeSection = () => {
                     </li>
                   ))}
                 </ul>
+                </div>
               </motion.div>
             );
           })}
