@@ -5,7 +5,7 @@ type Lang = "en" | "ta";
 const translations = {
   en: {
     nav: { home: "Home", story: "Our Story", marketplace: "Marketplace", cart: "Cart", admin: "Admin", login: "Login" },
-    hero: { title: "From Our Fields to Your Table", subtitle: "Premium paddy grown on 300 acres of fertile farmland.", cta: "Explore Our Farm" },
+    hero: { title: "Pure Harvest. Honest Farming. Better Food.", subtitle: "Premium paddy grown on 300 acres of fertile farmland.", cta: "Explore Our Farm" },
     timeline: {
       title: "Experience the cultivation process from seed to harvest",
       steps: [
