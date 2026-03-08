@@ -54,6 +54,17 @@ const Navbar = () => {
             <button onClick={() => setLang("en")} className={`px-3 py-1 text-xs font-semibold transition-colors ${lang === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>EN</button>
             <button onClick={() => setLang("ta")} className={`px-3 py-1 text-xs font-semibold transition-colors ${lang === "ta" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>தமிழ்</button>
           </div>
+          {user ? (
+            <button onClick={handleSignOut} className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+              <LogOut className="h-4 w-4" />
+              {lang === "ta" ? "வெளியேறு" : "Logout"}
+            </button>
+          ) : (
+            <Link to="/auth" className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+              <LogIn className="h-4 w-4" />
+              {t.nav.login}
+            </Link>
+          )}
         </div>
 
         {/* Mobile toggle */}
