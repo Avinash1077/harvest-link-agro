@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useCart } from "@/contexts/CartContext";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, Zap } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import basmatiImg from "@/assets/basmati-paddy.jpg";
 import ir64Img from "@/assets/ir64-paddy.jpg";
@@ -20,10 +21,16 @@ const products = [
 const MarketplaceSection = () => {
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
+  const navigate = useNavigate();
 
   const handleAdd = (p: typeof products[0]) => {
     addItem({ id: p.id, name: lang === "ta" ? p.nameTa : p.name, price: p.price, grade: p.grade });
     toast.success(lang === "ta" ? "கூடையில் சேர்க்கப்பட்டது!" : "Added to cart!");
+  };
+
+  const handleBuyNow = (p: typeof products[0]) => {
+    addItem({ id: p.id, name: lang === "ta" ? p.nameTa : p.name, price: p.price, grade: p.grade });
+    navigate("/cart");
   };
 
   return (
@@ -55,13 +62,22 @@ const MarketplaceSection = () => {
                   <p>{t.market.available}: <span className="font-semibold text-foreground">{lang === "ta" ? p.availableTa : p.available}</span></p>
                 </div>
                 <p className="text-2xl font-bold text-primary mb-4">₹{p.price} <span className="text-sm font-normal text-muted-foreground">/ {lang === "ta" ? "குவிண்டால்" : "Quintal"}</span></p>
-                <button
-                  onClick={() => handleAdd(p)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
-                >
-                  <ShoppingCart className="h-4 w-4" />
-                  {t.market.addToCart}
-                </button>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => handleAdd(p)}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+                  >
+                    <ShoppingCart className="h-4 w-4" />
+                    {t.market.addToCart}
+                  </button>
+                  <button
+                    onClick={() => handleBuyNow(p)}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-accent text-accent-foreground font-semibold hover:bg-accent/80 transition-colors border border-border"
+                  >
+                    <Zap className="h-4 w-4" />
+                    {t.market.buyNow}
+                  </button>
+                </div>
               </div>
             </motion.div>
           ))}
