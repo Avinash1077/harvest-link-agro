@@ -132,6 +132,8 @@ const ProfilePage = () => {
   }
 
   return (
+    <>
+    <Navbar />
     <div className="min-h-screen bg-background pt-20 pb-10 px-4">
       <div className="max-w-lg mx-auto">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors">
