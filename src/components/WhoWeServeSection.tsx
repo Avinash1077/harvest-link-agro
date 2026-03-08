@@ -46,6 +46,7 @@ const WhoWeServeSection = () => {
                     </li>
                   ))}
                 </ul>
+                </div>
               </motion.div>
             );
           })}
