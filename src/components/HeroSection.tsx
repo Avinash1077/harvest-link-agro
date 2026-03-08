@@ -2,36 +2,76 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import heroImage from "@/assets/hero-farm.jpg";
 
+const wordVariants = {
+  hidden: { opacity: 0, y: 30, rotateX: 40 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    transition: {
+      delay: 0.3 + i * 0.15,
+      duration: 0.6,
+      type: "spring",
+      stiffness: 100,
+      damping: 12,
+    },
+  }),
+};
+
 const HeroSection = () => {
   const { t } = useLanguage();
 
+  const titleWords = t.hero.title.split(" ");
+
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <img src={heroImage} alt="Paddy fields" className="absolute inset-0 w-full h-full object-cover" />
+      {/* Slow zoom background */}
+      <motion.img
+        src={heroImage}
+        alt="Paddy fields"
+        initial={{ scale: 1.1 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 12, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
+        className="absolute inset-0 w-full h-full object-cover"
+      />
       <div className="hero-overlay absolute inset-0" />
-      <div className="relative z-10 text-center px-4 max-w-3xl">
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-primary-foreground leading-tight mb-6"
-        >
-          {t.hero.title}
-        </motion.h1>
+
+      <div className="relative z-10 text-center px-4 max-w-3xl" style={{ perspective: 600 }}>
+        {/* Animated word-by-word title */}
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-primary-foreground leading-tight mb-6 flex flex-wrap justify-center gap-x-3 md:gap-x-4">
+          {titleWords.map((word, i) => (
+            <motion.span
+              key={i}
+              custom={i}
+              variants={wordVariants}
+              initial="hidden"
+              animate="visible"
+              className="inline-block"
+            >
+              {word}
+            </motion.span>
+          ))}
+        </h1>
+
+        {/* Subtitle with fade-up */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
+          initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.8, delay: 1 }}
           className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-xl mx-auto"
         >
           {t.hero.subtitle}
         </motion.p>
+
+        {/* Bouncy CTA button */}
         <motion.button
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.4, type: "spring", stiffness: 200, damping: 10 }}
+          whileHover={{ scale: 1.08, boxShadow: "0 20px 40px -10px hsl(var(--primary) / 0.4)" }}
+          whileTap={{ scale: 0.95 }}
           onClick={() => document.getElementById("marketplace")?.scrollIntoView({ behavior: "smooth" })}
-          className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-all hover:scale-105 shadow-lg"
+          className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-lg transition-colors shadow-lg"
         >
           {t.hero.cta}
         </motion.button>
