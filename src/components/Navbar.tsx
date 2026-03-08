@@ -1,15 +1,25 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { ShoppingCart, Menu, X, Sprout } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ShoppingCart, Menu, X, Sprout, LogIn, LogOut } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useCart } from "@/contexts/CartContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 const Navbar = () => {
   const { lang, setLang, t } = useLanguage();
   const { totalItems } = useCart();
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+
+  const handleSignOut = async () => {
+    await signOut();
+    toast.success(lang === "ta" ? "வெற்றிகரமாக வெளியேறினீர்கள்!" : "Logged out successfully!");
+    navigate("/");
+  };
 
   const scrollTo = (id: string) => {
     setMobileOpen(false);
@@ -44,6 +54,17 @@ const Navbar = () => {
             <button onClick={() => setLang("en")} className={`px-3 py-1 text-xs font-semibold transition-colors ${lang === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>EN</button>
             <button onClick={() => setLang("ta")} className={`px-3 py-1 text-xs font-semibold transition-colors ${lang === "ta" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>தமிழ்</button>
           </div>
+          {user ? (
+            <button onClick={handleSignOut} className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+              <LogOut className="h-4 w-4" />
+              {lang === "ta" ? "வெளியேறு" : "Logout"}
+            </button>
+          ) : (
+            <Link to="/auth" className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+              <LogIn className="h-4 w-4" />
+              {t.nav.login}
+            </Link>
+          )}
         </div>
 
         {/* Mobile toggle */}
@@ -65,6 +86,15 @@ const Navbar = () => {
             <button onClick={() => setLang("en")} className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors ${lang === "en" ? "bg-primary text-primary-foreground" : "bg-muted"}`}>EN</button>
             <button onClick={() => setLang("ta")} className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors ${lang === "ta" ? "bg-primary text-primary-foreground" : "bg-muted"}`}>தமிழ்</button>
           </div>
+          {user ? (
+            <button onClick={() => { setMobileOpen(false); handleSignOut(); }} className="py-2 font-medium flex items-center gap-2 text-destructive">
+              <LogOut className="h-4 w-4" /> {lang === "ta" ? "வெளியேறு" : "Logout"}
+            </button>
+          ) : (
+            <Link to="/auth" onClick={() => setMobileOpen(false)} className="py-2 font-medium flex items-center gap-2">
+              <LogIn className="h-4 w-4" /> {t.nav.login}
+            </Link>
+          )}
         </div>
       )}
     </nav>
