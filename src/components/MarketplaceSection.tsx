@@ -3,11 +3,14 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useCart } from "@/contexts/CartContext";
 import { ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
+import basmatiImg from "@/assets/basmati-paddy.jpg";
+import ir64Img from "@/assets/ir64-paddy.jpg";
+import sonaImg from "@/assets/sona-masuri-paddy.jpg";
 
 const products = [
-  { id: "basmati", name: "Basmati Paddy", nameTa: "பாஸ்மதி நெல்", grade: "A+", available: "50 Tons", availableTa: "50 டன்", price: 2500 },
-  { id: "ir64", name: "IR-64 Paddy", nameTa: "IR-64 நெல்", grade: "A", available: "80 Tons", availableTa: "80 டன்", price: 1800 },
-  { id: "sona", name: "Sona Masuri Paddy", nameTa: "சோனா மசூரி நெல்", grade: "A+", available: "70 Tons", availableTa: "70 டன்", price: 2200 },
+  { id: "basmati", name: "Basmati Paddy", nameTa: "பாஸ்மதி நெல்", grade: "A+", available: "50 Tons", availableTa: "50 டன்", price: 2500, image: basmatiImg },
+  { id: "ir64", name: "IR-64 Paddy", nameTa: "IR-64 நெல்", grade: "A", available: "80 Tons", availableTa: "80 டன்", price: 1800, image: ir64Img },
+  { id: "sona", name: "Sona Masuri Paddy", nameTa: "சோனா மசூரி நெல்", grade: "A+", available: "70 Tons", availableTa: "70 டன்", price: 2200, image: sonaImg },
 ];
 
 const MarketplaceSection = () => {
@@ -38,8 +41,8 @@ const MarketplaceSection = () => {
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
               className="bg-card border rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-shadow"
             >
-              <div className="bg-gradient-to-br from-primary/10 to-accent/10 p-6 text-center">
-                <span className="text-5xl">🌾</span>
+              <div className="h-48 overflow-hidden">
+                <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
               </div>
               <div className="p-6">
                 <h3 className="font-bold text-lg mb-3">{lang === "ta" ? p.nameTa : p.name}</h3>
