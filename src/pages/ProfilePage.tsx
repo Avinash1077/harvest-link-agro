@@ -203,11 +203,18 @@ const ProfilePage = () => {
               <Input
                 id="phone"
                 type="tel"
-                placeholder={lang === "ta" ? "உங்கள் தொலைபேசி எண்" : "Enter your phone number"}
+                placeholder={lang === "ta" ? "எ.கா. 9876543210" : "e.g. 9876543210"}
                 value={phoneNumber}
-                onChange={(e) => setPhoneNumber(e.target.value)}
-                maxLength={15}
+                onChange={(e) => {
+                  const val = e.target.value.replace(/\D/g, "");
+                  setPhoneNumber(val);
+                  if (phoneError) setPhoneError("");
+                }}
+                maxLength={10}
               />
+              {phoneError && (
+                <p className="text-xs text-destructive">{phoneError}</p>
+              )}
             </div>
 
             {/* Email (read-only) */}
