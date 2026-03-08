@@ -95,6 +95,14 @@ const ProfilePage = () => {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
+
+    const trimmedPhone = phoneNumber.trim();
+    if (trimmedPhone && !/^[6-9]\d{9}$/.test(trimmedPhone)) {
+      setPhoneError(lang === "ta" ? "சரியான 10 இலக்க இந்திய தொலைபேசி எண்ணை உள்ளிடவும்" : "Enter a valid 10-digit Indian phone number");
+      return;
+    }
+    setPhoneError("");
+
     setSaving(true);
     const { error } = await supabase
       .from("profiles")
