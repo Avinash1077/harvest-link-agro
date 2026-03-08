@@ -61,7 +61,12 @@ const HeroSection = () => {
               animate="visible"
               className="inline-block"
             >
-              {word}
+              <motion.span
+                className="inline-block"
+                animate={floatAnimation(i)}
+              >
+                {word}
+              </motion.span>
             </motion.span>
           ))}
         </h1>
