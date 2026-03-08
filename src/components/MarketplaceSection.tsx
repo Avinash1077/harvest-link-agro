@@ -62,13 +62,22 @@ const MarketplaceSection = () => {
                   <p>{t.market.available}: <span className="font-semibold text-foreground">{lang === "ta" ? p.availableTa : p.available}</span></p>
                 </div>
                 <p className="text-2xl font-bold text-primary mb-4">₹{p.price} <span className="text-sm font-normal text-muted-foreground">/ {lang === "ta" ? "குவிண்டால்" : "Quintal"}</span></p>
-                <button
-                  onClick={() => handleAdd(p)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
-                >
-                  <ShoppingCart className="h-4 w-4" />
-                  {t.market.addToCart}
-                </button>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => handleAdd(p)}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+                  >
+                    <ShoppingCart className="h-4 w-4" />
+                    {t.market.addToCart}
+                  </button>
+                  <button
+                    onClick={() => handleBuyNow(p)}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-accent text-accent-foreground font-semibold hover:bg-accent/80 transition-colors border border-border"
+                  >
+                    <Zap className="h-4 w-4" />
+                    {t.market.buyNow}
+                  </button>
+                </div>
               </div>
             </motion.div>
           ))}

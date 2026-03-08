@@ -73,6 +73,7 @@ const translations = {
       title: "நெல் சந்தை",
       subtitle: "உடனடி டெலிவரிக்கு புதிய அறுவடை கிடைக்கிறது",
       addToCart: "கூடையில் சேர்",
+      buyNow: "இப்போது வாங்கு",
       grade: "தரம்",
       available: "கிடைக்கும்",
     },
