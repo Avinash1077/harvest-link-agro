@@ -21,10 +21,16 @@ const products = [
 const MarketplaceSection = () => {
   const { t, lang } = useLanguage();
   const { addItem } = useCart();
+  const navigate = useNavigate();
 
   const handleAdd = (p: typeof products[0]) => {
     addItem({ id: p.id, name: lang === "ta" ? p.nameTa : p.name, price: p.price, grade: p.grade });
     toast.success(lang === "ta" ? "கூடையில் சேர்க்கப்பட்டது!" : "Added to cart!");
+  };
+
+  const handleBuyNow = (p: typeof products[0]) => {
+    addItem({ id: p.id, name: lang === "ta" ? p.nameTa : p.name, price: p.price, grade: p.grade });
+    navigate("/cart");
   };
 
   return (
