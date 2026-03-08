@@ -1,22 +1,29 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Sprout, ArrowLeft, User, Save, Loader2 } from "lucide-react";
+import { ArrowLeft, User, Save, Loader2, Camera, Phone, MapPin, Building } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 
 const ProfilePage = () => {
   const { user, loading: authLoading } = useAuth();
   const { lang } = useLanguage();
   const navigate = useNavigate();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [fullName, setFullName] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [address, setAddress] = useState("");
+  const [districtState, setDistrictState] = useState("");
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -30,12 +37,15 @@ const ProfilePage = () => {
       setLoading(true);
       const { data, error } = await supabase
         .from("profiles")
-        .select("full_name, avatar_url")
+        .select("full_name, avatar_url, phone_number, address, district_state")
         .eq("user_id", user.id)
         .single();
       if (data) {
         setFullName(data.full_name ?? "");
         setAvatarUrl(data.avatar_url ?? "");
+        setPhoneNumber((data as any).phone_number ?? "");
+        setAddress((data as any).address ?? "");
+        setDistrictState((data as any).district_state ?? "");
       }
       if (error && error.code !== "PGRST116") {
         toast.error(error.message);
@@ -45,13 +55,55 @@ const ProfilePage = () => {
     fetchProfile();
   }, [user]);
 
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !user) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error(lang === "ta" ? "படம் மட்டுமே அனுமதிக்கப்படும்" : "Only image files are allowed");
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error(lang === "ta" ? "படம் 2MB க்கு குறைவாக இருக்க வேண்டும்" : "Image must be less than 2MB");
+      return;
+    }
+
+    setUploading(true);
+    const fileExt = file.name.split(".").pop();
+    const filePath = `${user.id}/avatar.${fileExt}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from("avatars")
+      .upload(filePath, file, { upsert: true });
+
+    if (uploadError) {
+      toast.error(uploadError.message);
+      setUploading(false);
+      return;
+    }
+
+    const { data: { publicUrl } } = supabase.storage
+      .from("avatars")
+      .getPublicUrl(filePath);
+
+    setAvatarUrl(publicUrl + "?t=" + Date.now());
+    setUploading(false);
+    toast.success(lang === "ta" ? "படம் பதிவேற்றப்பட்டது!" : "Photo uploaded!");
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
     setSaving(true);
     const { error } = await supabase
       .from("profiles")
-      .update({ full_name: fullName.trim(), avatar_url: avatarUrl.trim() })
+      .update({
+        full_name: fullName.trim(),
+        avatar_url: avatarUrl.split("?")[0],
+        phone_number: phoneNumber.trim(),
+        address: address.trim(),
+        district_state: districtState.trim(),
+      } as any)
       .eq("user_id", user.id);
     if (error) {
       toast.error(error.message);
@@ -70,63 +122,125 @@ const ProfilePage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-8 transition-colors">
+    <div className="min-h-screen bg-background pt-20 pb-10 px-4">
+      <div className="max-w-lg mx-auto">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors">
           <ArrowLeft className="h-4 w-4" />
           {lang === "ta" ? "முகப்புக்கு திரும்பு" : "Back to Home"}
         </Link>
 
-        <div className="bg-card border rounded-2xl p-8 shadow-lg">
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <Sprout className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-bold text-primary">Green Harvest</span>
-          </div>
-
+        <div className="bg-card border rounded-2xl p-6 md:p-8 shadow-lg">
           <h1 className="text-xl font-bold text-center mb-1">
-            {lang === "ta" ? "சுயவிவரம்" : "My Profile"}
+            {lang === "ta" ? "தனிப்பட்ட தகவல்" : "Personal Information"}
           </h1>
-          <p className="text-sm text-muted-foreground text-center mb-6">
+          <p className="text-sm text-muted-foreground text-center mb-8">
             {lang === "ta" ? "உங்கள் விவரங்களை பார்க்கவும் மற்றும் மாற்றவும்" : "View and update your details"}
           </p>
 
-          <div className="flex justify-center mb-6">
-            <div className="h-20 w-20 rounded-full bg-muted flex items-center justify-center overflow-hidden border-2 border-primary/20">
+          {/* Profile Photo */}
+          <div className="flex flex-col items-center mb-8">
+            <div
+              className="relative h-24 w-24 rounded-full bg-muted flex items-center justify-center overflow-hidden border-2 border-primary/20 cursor-pointer group"
+              onClick={() => fileInputRef.current?.click()}
+            >
               {avatarUrl ? (
                 <img src={avatarUrl} alt="Avatar" className="h-full w-full object-cover" />
               ) : (
-                <User className="h-10 w-10 text-muted-foreground" />
+                <User className="h-12 w-12 text-muted-foreground" />
               )}
+              <div className="absolute inset-0 bg-foreground/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                {uploading ? (
+                  <Loader2 className="h-6 w-6 text-background animate-spin" />
+                ) : (
+                  <Camera className="h-6 w-6 text-background" />
+                )}
+              </div>
             </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handlePhotoUpload}
+            />
+            <p className="text-xs text-muted-foreground mt-2">
+              {lang === "ta" ? "படத்தை மாற்ற கிளிக் செய்யவும்" : "Click to change photo"}
+            </p>
           </div>
 
-          <div className="mb-4 p-3 rounded-lg bg-muted/50">
-            <p className="text-xs text-muted-foreground">{lang === "ta" ? "மின்னஞ்சல்" : "Email"}</p>
-            <p className="text-sm font-medium text-foreground">{user?.email}</p>
-          </div>
-
-          <form onSubmit={handleSave} className="space-y-4">
+          <form onSubmit={handleSave} className="space-y-5">
+            {/* User Name */}
             <div className="space-y-2">
-              <Label htmlFor="fullName">{lang === "ta" ? "முழு பெயர்" : "Full Name"}</Label>
+              <Label htmlFor="fullName" className="flex items-center gap-2">
+                <User className="h-4 w-4 text-primary" />
+                {lang === "ta" ? "பயனர் பெயர்" : "User Name"}
+              </Label>
               <Input
                 id="fullName"
                 type="text"
-                placeholder={lang === "ta" ? "உங்கள் பெயர்" : "Your name"}
+                placeholder={lang === "ta" ? "உங்கள் பெயர்" : "Enter your full name"}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 maxLength={100}
               />
             </div>
 
+            {/* Phone Number */}
             <div className="space-y-2">
-              <Label htmlFor="avatarUrl">{lang === "ta" ? "அவதார URL" : "Avatar URL"}</Label>
+              <Label htmlFor="phone" className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-primary" />
+                {lang === "ta" ? "தொலைபேசி எண்" : "Phone Number"}
+              </Label>
               <Input
-                id="avatarUrl"
-                type="url"
-                placeholder="https://example.com/avatar.jpg"
-                value={avatarUrl}
-                onChange={(e) => setAvatarUrl(e.target.value)}
-                maxLength={500}
+                id="phone"
+                type="tel"
+                placeholder={lang === "ta" ? "உங்கள் தொலைபேசி எண்" : "Enter your phone number"}
+                value={phoneNumber}
+                onChange={(e) => setPhoneNumber(e.target.value)}
+                maxLength={15}
+              />
+            </div>
+
+            {/* Email (read-only) */}
+            <div className="space-y-2">
+              <Label className="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                {lang === "ta" ? "மின்னஞ்சல் முகவரி" : "Email Address"}
+              </Label>
+              <div className="flex h-10 w-full rounded-md border border-input bg-muted/50 px-3 py-2 text-sm text-muted-foreground">
+                {user?.email}
+              </div>
+            </div>
+
+            {/* Address */}
+            <div className="space-y-2">
+              <Label htmlFor="address" className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-primary" />
+                {lang === "ta" ? "முகவரி / கிராமம்" : "Address / Village"}
+              </Label>
+              <Textarea
+                id="address"
+                placeholder={lang === "ta" ? "உங்கள் முகவரி அல்லது கிராமம்" : "Enter your address or village"}
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                maxLength={300}
+                rows={3}
+              />
+            </div>
+
+            {/* District / State */}
+            <div className="space-y-2">
+              <Label htmlFor="district" className="flex items-center gap-2">
+                <Building className="h-4 w-4 text-primary" />
+                {lang === "ta" ? "மாவட்டம் / மாநிலம்" : "District / State"}
+              </Label>
+              <Input
+                id="district"
+                type="text"
+                placeholder={lang === "ta" ? "உங்கள் மாவட்டம் / மாநிலம்" : "Enter your district / state"}
+                value={districtState}
+                onChange={(e) => setDistrictState(e.target.value)}
+                maxLength={100}
               />
             </div>
 
