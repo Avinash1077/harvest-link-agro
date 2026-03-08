@@ -1,8 +1,12 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Users, Truck, Factory } from "lucide-react";
+import retailImg from "@/assets/retail-buyers.jpg";
+import bulkImg from "@/assets/bulk-buyers.jpg";
+import millsImg from "@/assets/rice-mills.jpg";
 
 const icons = [Users, Truck, Factory];
+const images = [retailImg, bulkImg, millsImg];
 
 const WhoWeServeSection = () => {
   const { t } = useLanguage();
