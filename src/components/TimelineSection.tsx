@@ -18,25 +18,26 @@ const TimelineSection = () => {
           {t.timeline.title}
         </motion.h2>
 
-        <div className="relative max-w-2xl mx-auto">
-          {/* Vertical line */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-primary/20 -translate-x-1/2" />
+        {/* Horizontal stepper */}
+        <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-8 md:gap-0 max-w-5xl mx-auto">
+          {/* Connector line (desktop) */}
+          <div className="hidden md:block absolute top-6 left-[calc(12.5%)] right-[calc(12.5%)] h-0.5 bg-primary/20" />
 
           {t.timeline.steps.map((step, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.15 }}
-              className={`relative flex items-start gap-4 mb-12 md:mb-16 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} md:text-${i % 2 === 0 ? "right" : "left"}`}
+              className="flex md:flex-col items-start md:items-center gap-4 md:gap-3 flex-1 text-left md:text-center relative"
             >
-              <div className="flex-shrink-0 z-10 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xl font-bold shadow-lg md:absolute md:left-1/2 md:-translate-x-1/2">
+              <div className="flex-shrink-0 z-10 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xl font-bold shadow-lg">
                 {icons[i]}
               </div>
-              <div className={`bg-card rounded-lg p-5 shadow-sm border flex-1 ${i % 2 === 0 ? "md:mr-auto md:pr-10" : "md:ml-auto md:pl-10"} md:w-[calc(50%-2rem)]`}>
-                <h3 className="font-bold text-lg mb-2 text-primary">{step.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
+              <div className="md:px-2">
+                <h3 className="font-bold text-lg mb-1 text-primary">{step.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed max-w-[200px]">{step.desc}</p>
               </div>
             </motion.div>
           ))}
