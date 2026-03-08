@@ -41,8 +41,8 @@ const MarketplaceSection = () => {
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
               className="bg-card border rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-shadow"
             >
-              <div className="bg-gradient-to-br from-primary/10 to-accent/10 p-6 text-center">
-                <span className="text-5xl">🌾</span>
+              <div className="h-48 overflow-hidden">
+                <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
               </div>
               <div className="p-6">
                 <h3 className="font-bold text-lg mb-3">{lang === "ta" ? p.nameTa : p.name}</h3>
