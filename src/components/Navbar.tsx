@@ -90,15 +90,13 @@ const Navbar = () => {
             <button onClick={() => setLang("en")} className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors ${lang === "en" ? "bg-primary text-primary-foreground" : "bg-muted"}`}>EN</button>
             <button onClick={() => setLang("ta")} className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors ${lang === "ta" ? "bg-primary text-primary-foreground" : "bg-muted"}`}>தமிழ்</button>
           </div>
+          <Link to="/profile" onClick={() => setMobileOpen(false)} className="py-2 font-medium flex items-center gap-2">
+            <UserCircle className="h-4 w-4" /> {lang === "ta" ? "சுயவிவரம்" : "Profile"}
+          </Link>
           {user ? (
-            <>
-              <Link to="/profile" onClick={() => setMobileOpen(false)} className="py-2 font-medium flex items-center gap-2">
-                <UserCircle className="h-4 w-4" /> {lang === "ta" ? "சுயவிவரம்" : "Profile"}
-              </Link>
-              <button onClick={() => { setMobileOpen(false); handleSignOut(); }} className="py-2 font-medium flex items-center gap-2 text-destructive">
-                <LogOut className="h-4 w-4" /> {lang === "ta" ? "வெளியேறு" : "Logout"}
-              </button>
-            </>
+            <button onClick={() => { setMobileOpen(false); handleSignOut(); }} className="py-2 font-medium flex items-center gap-2 text-destructive">
+              <LogOut className="h-4 w-4" /> {lang === "ta" ? "வெளியேறு" : "Logout"}
+            </button>
           ) : (
             <Link to="/auth" onClick={() => setMobileOpen(false)} className="py-2 font-medium flex items-center gap-2">
               <LogIn className="h-4 w-4" /> {t.nav.login}
