@@ -10,8 +10,16 @@ import { toast } from "sonner";
 const Navbar = () => {
   const { lang, setLang, t } = useLanguage();
   const { totalItems } = useCart();
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+
+  const handleSignOut = async () => {
+    await signOut();
+    toast.success(lang === "ta" ? "வெற்றிகரமாக வெளியேறினீர்கள்!" : "Logged out successfully!");
+    navigate("/");
+  };
 
   const scrollTo = (id: string) => {
     setMobileOpen(false);
