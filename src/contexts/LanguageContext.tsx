@@ -19,6 +19,7 @@ const translations = {
       title: "Marketplace",
       subtitle: "Fresh harvest available for immediate delivery",
       addToCart: "Add to Cart",
+      buyNow: "Buy Now",
       grade: "Grade",
       available: "Available",
     },
