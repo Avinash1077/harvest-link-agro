@@ -16,7 +16,7 @@ const translations = {
       ],
     },
     market: {
-      title: "Paddy Marketplace",
+      title: "Marketplace",
       subtitle: "Fresh harvest available for immediate delivery",
       addToCart: "Add to Cart",
       grade: "Grade",
