@@ -2,18 +2,31 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import heroImage from "@/assets/hero-farm.jpg";
 
+const floatAnimation = (i: number) => ({
+  y: [0, -6, 0, 4, 0],
+  x: [0, 3, -2, 1, 0],
+  rotate: [0, 1.5, -1, 0.5, 0],
+  transition: {
+    duration: 4 + i * 0.5,
+    ease: "easeInOut" as const,
+    repeat: Infinity,
+    delay: i * 0.3,
+  },
+});
+
 const wordVariants = {
-  hidden: { opacity: 0, y: 30, rotateX: 40 },
+  hidden: { opacity: 0, y: 40, x: -20, filter: "blur(8px)" },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    rotateX: 0,
+    x: 0,
+    filter: "blur(0px)",
     transition: {
-      delay: 0.3 + i * 0.15,
-      duration: 0.6,
+      delay: 0.3 + i * 0.12,
+      duration: 0.8,
       type: "spring" as const,
-      stiffness: 100,
-      damping: 12,
+      stiffness: 80,
+      damping: 14,
     },
   }),
 };
