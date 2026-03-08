@@ -6,11 +6,15 @@ import { toast } from "sonner";
 import basmatiImg from "@/assets/basmati-paddy.jpg";
 import ir64Img from "@/assets/ir64-paddy.jpg";
 import sonaImg from "@/assets/sona-masuri-paddy.jpg";
+import blackImg from "@/assets/black-paddy.jpg";
+import brownImg from "@/assets/brown-paddy.jpg";
 
 const products = [
   { id: "basmati", name: "Basmati Paddy", nameTa: "பாஸ்மதி நெல்", grade: "A+", available: "50 Tons", availableTa: "50 டன்", price: 2500, image: basmatiImg },
   { id: "ir64", name: "IR-64 Paddy", nameTa: "IR-64 நெல்", grade: "A", available: "80 Tons", availableTa: "80 டன்", price: 1800, image: ir64Img },
   { id: "sona", name: "Sona Masuri Paddy", nameTa: "சோனா மசூரி நெல்", grade: "A+", available: "70 Tons", availableTa: "70 டன்", price: 2200, image: sonaImg },
+  { id: "black", name: "Black Paddy", nameTa: "கருப்பு நெல்", grade: "A", available: "30 Tons", availableTa: "30 டன்", price: 3000, image: blackImg },
+  { id: "brown", name: "Brown Paddy", nameTa: "பிரவுன் நெல்", grade: "A+", available: "40 Tons", availableTa: "40 டன்", price: 2800, image: brownImg },
 ];
 
 const MarketplaceSection = () => {
