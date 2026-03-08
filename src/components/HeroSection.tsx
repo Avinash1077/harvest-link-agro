@@ -52,7 +52,38 @@ const HeroSection = () => {
         transition={{ duration: 8, ease: "easeInOut", repeat: Infinity }}
         className="absolute inset-0 w-full h-full object-cover"
       />
-      <div className="hero-overlay absolute inset-0" />
+      {/* Floating clouds */}
+      <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
+        {[
+          { top: "5%", size: 120, opacity: 0.25, duration: 40, delay: 0 },
+          { top: "12%", size: 90, opacity: 0.2, duration: 55, delay: -15 },
+          { top: "8%", size: 150, opacity: 0.18, duration: 45, delay: -25 },
+          { top: "18%", size: 80, opacity: 0.15, duration: 60, delay: -35 },
+          { top: "3%", size: 100, opacity: 0.22, duration: 50, delay: -10 },
+        ].map((cloud, i) => (
+          <motion.div
+            key={i}
+            initial={{ x: "-20%" }}
+            animate={{ x: "120vw" }}
+            transition={{
+              duration: cloud.duration,
+              ease: "linear",
+              repeat: Infinity,
+              delay: cloud.delay,
+            }}
+            style={{ top: cloud.top, position: "absolute" }}
+          >
+            <Cloud
+              size={cloud.size}
+              className="text-white drop-shadow-lg"
+              style={{ opacity: cloud.opacity }}
+              fill="white"
+              strokeWidth={0.5}
+            />
+          </motion.div>
+        ))}
+      </div>
+      <div className="hero-overlay absolute inset-0 z-[2]" />
 
       <div className="relative z-10 text-center px-4 max-w-3xl" style={{ perspective: 600 }}>
         {/* Animated word-by-word title */}
