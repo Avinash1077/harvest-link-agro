@@ -1,0 +1,67 @@
+import { motion } from "framer-motion";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { useCart } from "@/contexts/CartContext";
+import { ShoppingCart } from "lucide-react";
+import { toast } from "sonner";
+
+const products = [
+  { id: "basmati", name: "Basmati Paddy", nameTa: "பாஸ்மதி நெல்", grade: "A+", available: "50 Tons", availableTa: "50 டன்", price: 2500 },
+  { id: "ir64", name: "IR-64 Paddy", nameTa: "IR-64 நெல்", grade: "A", available: "80 Tons", availableTa: "80 டன்", price: 1800 },
+  { id: "sona", name: "Sona Masuri Paddy", nameTa: "சோனா மசூரி நெல்", grade: "A+", available: "70 Tons", availableTa: "70 டன்", price: 2200 },
+];
+
+const MarketplaceSection = () => {
+  const { t, lang } = useLanguage();
+  const { addItem } = useCart();
+
+  const handleAdd = (p: typeof products[0]) => {
+    addItem({ id: p.id, name: lang === "ta" ? p.nameTa : p.name, price: p.price, grade: p.grade });
+    toast.success(lang === "ta" ? "கூடையில் சேர்க்கப்பட்டது!" : "Added to cart!");
+  };
+
+  return (
+    <section id="marketplace" className="py-20 md:py-28">
+      <div className="container mx-auto px-4">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
+          <h2 className="text-3xl md:text-4xl font-bold mb-3">{t.market.title}</h2>
+          <p className="text-muted-foreground">{t.market.subtitle}</p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {products.map((p, i) => (
+            <motion.div
+              key={p.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              whileHover={{ y: -8, transition: { duration: 0.2 } }}
+              className="bg-card border rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-shadow"
+            >
+              <div className="bg-gradient-to-br from-primary/10 to-accent/10 p-6 text-center">
+                <span className="text-5xl">🌾</span>
+              </div>
+              <div className="p-6">
+                <h3 className="font-bold text-lg mb-3">{lang === "ta" ? p.nameTa : p.name}</h3>
+                <div className="space-y-1 text-sm text-muted-foreground mb-4">
+                  <p>{t.market.grade}: <span className="font-semibold text-foreground">{p.grade}</span></p>
+                  <p>{t.market.available}: <span className="font-semibold text-foreground">{lang === "ta" ? p.availableTa : p.available}</span></p>
+                </div>
+                <p className="text-2xl font-bold text-primary mb-4">₹{p.price} <span className="text-sm font-normal text-muted-foreground">/ {lang === "ta" ? "குவிண்டால்" : "Quintal"}</span></p>
+                <button
+                  onClick={() => handleAdd(p)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  {t.market.addToCart}
+                </button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default MarketplaceSection;
