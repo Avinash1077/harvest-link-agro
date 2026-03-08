@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useCart } from "@/contexts/CartContext";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, Zap } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import basmatiImg from "@/assets/basmati-paddy.jpg";
 import ir64Img from "@/assets/ir64-paddy.jpg";
