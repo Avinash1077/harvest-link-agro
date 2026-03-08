@@ -11,7 +11,7 @@ const wordVariants = {
     transition: {
       delay: 0.3 + i * 0.15,
       duration: 0.6,
-      type: "spring",
+      type: "spring" as const,
       stiffness: 100,
       damping: 12,
     },
