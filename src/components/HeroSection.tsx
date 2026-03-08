@@ -38,13 +38,17 @@ const HeroSection = () => {
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Slow zoom background */}
+      {/* Wind-swaying background */}
       <motion.img
         src={heroImage}
-        alt="Paddy fields"
-        initial={{ scale: 1.1 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 12, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
+        alt="Paddy fields swaying in wind"
+        animate={{
+          scale: [1.05, 1.08, 1.05, 1.07, 1.05],
+          x: [0, -8, 4, -6, 0],
+          y: [0, 2, -2, 1, 0],
+          rotate: [0, 0.3, -0.2, 0.15, 0],
+        }}
+        transition={{ duration: 8, ease: "easeInOut", repeat: Infinity }}
         className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="hero-overlay absolute inset-0" />
