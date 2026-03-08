@@ -55,11 +55,11 @@ const HeroSection = () => {
       {/* Floating clouds */}
       <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
         {[
-          { top: "5%", size: 120, opacity: 0.25, duration: 40, delay: 0 },
-          { top: "12%", size: 90, opacity: 0.2, duration: 55, delay: -15 },
-          { top: "8%", size: 150, opacity: 0.18, duration: 45, delay: -25 },
-          { top: "18%", size: 80, opacity: 0.15, duration: 60, delay: -35 },
-          { top: "3%", size: 100, opacity: 0.22, duration: 50, delay: -10 },
+          { top: "4%", size: 140, opacity: 0.9, duration: 38, delay: 0 },
+          { top: "10%", size: 110, opacity: 0.85, duration: 52, delay: -12 },
+          { top: "6%", size: 170, opacity: 0.8, duration: 44, delay: -22 },
+          { top: "16%", size: 100, opacity: 0.75, duration: 58, delay: -32 },
+          { top: "2%", size: 130, opacity: 0.85, duration: 48, delay: -8 },
         ].map((cloud, i) => (
           <motion.div
             key={i}
@@ -75,10 +75,11 @@ const HeroSection = () => {
           >
             <Cloud
               size={cloud.size}
-              className="text-white drop-shadow-lg"
-              style={{ opacity: cloud.opacity }}
+              className="drop-shadow-[0_4px_12px_rgba(255,255,255,0.6)]"
+              style={{ opacity: cloud.opacity, color: "white" }}
               fill="white"
-              strokeWidth={0.5}
+              strokeWidth={1.5}
+              stroke="rgba(255,255,255,0.9)"
             />
           </motion.div>
         ))}
