@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Cloud } from "lucide-react";
 import heroImage from "@/assets/hero-farm.jpg";
 
 const floatAnimation = (i: number) => ({
