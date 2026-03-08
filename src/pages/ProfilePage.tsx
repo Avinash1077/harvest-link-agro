@@ -22,6 +22,7 @@ const ProfilePage = () => {
   const [fullName, setFullName] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [phoneError, setPhoneError] = useState("");
   const [address, setAddress] = useState("");
   const [districtState, setDistrictState] = useState("");
 
@@ -94,6 +95,14 @@ const ProfilePage = () => {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
+
+    const trimmedPhone = phoneNumber.trim();
+    if (trimmedPhone && !/^[6-9]\d{9}$/.test(trimmedPhone)) {
+      setPhoneError(lang === "ta" ? "சரியான 10 இலக்க இந்திய தொலைபேசி எண்ணை உள்ளிடவும்" : "Enter a valid 10-digit Indian phone number");
+      return;
+    }
+    setPhoneError("");
+
     setSaving(true);
     const { error } = await supabase
       .from("profiles")
@@ -194,11 +203,18 @@ const ProfilePage = () => {
               <Input
                 id="phone"
                 type="tel"
-                placeholder={lang === "ta" ? "உங்கள் தொலைபேசி எண்" : "Enter your phone number"}
+                placeholder={lang === "ta" ? "எ.கா. 9876543210" : "e.g. 9876543210"}
                 value={phoneNumber}
-                onChange={(e) => setPhoneNumber(e.target.value)}
-                maxLength={15}
+                onChange={(e) => {
+                  const val = e.target.value.replace(/\D/g, "");
+                  setPhoneNumber(val);
+                  if (phoneError) setPhoneError("");
+                }}
+                maxLength={10}
               />
+              {phoneError && (
+                <p className="text-xs text-destructive">{phoneError}</p>
+              )}
             </div>
 
             {/* Email (read-only) */}
