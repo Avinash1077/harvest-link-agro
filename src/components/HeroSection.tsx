@@ -55,11 +55,11 @@ const HeroSection = () => {
       {/* Floating clouds */}
       <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
         {[
-          { top: "4%", size: 140, opacity: 0.9, duration: 38, delay: 0 },
-          { top: "10%", size: 110, opacity: 0.85, duration: 52, delay: -12 },
-          { top: "6%", size: 170, opacity: 0.8, duration: 44, delay: -22 },
-          { top: "16%", size: 100, opacity: 0.75, duration: 58, delay: -32 },
-          { top: "2%", size: 130, opacity: 0.85, duration: 48, delay: -8 },
+          { top: "2%", size: 240, opacity: 1, duration: 38, delay: 0 },
+          { top: "8%", size: 200, opacity: 1, duration: 52, delay: -12 },
+          { top: "4%", size: 280, opacity: 0.95, duration: 44, delay: -22 },
+          { top: "14%", size: 180, opacity: 0.95, duration: 58, delay: -32 },
+          { top: "1%", size: 220, opacity: 1, duration: 48, delay: -8 },
         ].map((cloud, i) => (
           <motion.div
             key={i}
@@ -76,7 +76,7 @@ const HeroSection = () => {
             <img
               src={cloudImg}
               alt=""
-              className="drop-shadow-[0_4px_16px_rgba(255,255,255,0.5)]"
+              className="drop-shadow-[0_6px_24px_rgba(255,255,255,0.8)]"
               style={{ opacity: cloud.opacity, width: cloud.size, height: "auto" }}
             />
           </motion.div>
