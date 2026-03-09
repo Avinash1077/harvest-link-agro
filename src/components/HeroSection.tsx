@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Cloud } from "lucide-react";
 import heroImage from "@/assets/hero-farm.jpg";
+import cloudImg from "@/assets/clouds.png";
 
 const floatAnimation = (i: number) => ({
   y: [0, -6, 0, 4, 0],
@@ -73,13 +73,11 @@ const HeroSection = () => {
             }}
             style={{ top: cloud.top, position: "absolute" }}
           >
-            <Cloud
-              size={cloud.size}
-              className="drop-shadow-[0_4px_12px_rgba(255,255,255,0.6)]"
-              style={{ opacity: cloud.opacity, color: "white" }}
-              fill="white"
-              strokeWidth={1.5}
-              stroke="rgba(255,255,255,0.9)"
+            <img
+              src={cloudImg}
+              alt=""
+              className="drop-shadow-[0_4px_16px_rgba(255,255,255,0.5)]"
+              style={{ opacity: cloud.opacity, width: cloud.size, height: "auto" }}
             />
           </motion.div>
         ))}
